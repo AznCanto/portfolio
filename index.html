@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Richard Tang’s computer science portfolio at Westminster University, featuring the TLS Chatroom and HELP Website.">
+  <title>Richard Tang | Computer Science Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192336;
+      --muted: #4b586c;
+      --accent: #234d92;
+      --paper: #f8faff;
+      --line: #cbd6e8;
+      font-family: system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .15em; }
+    a:focus-visible { outline: 3px solid #3867bc; outline-offset: 4px; }
+    p { margin: 0; }
+    p + p { margin-top: 1em; }
+    h1, h2, h3 { margin: 0; line-height: 1.08; }
+
+    .container {
+      width: min(100% - 2.5rem, 64rem);
+      margin-inline: auto;
+    }
+
+    .skip-link { position: absolute; left: 1rem; top: -5rem; }
+    .skip-link:focus { top: .75rem; background: white; padding: .5rem; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-content {
+      display: flex;
+      gap: .5rem 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-block: .9rem;
+    }
+
+    .site-name { font-weight: 750; color: var(--ink); text-decoration: none; }
+    .site-name:hover { text-decoration: underline; }
+    .nav, .profile-links, .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem 1rem;
+    }
+
+    .intro {
+      padding-block: clamp(3rem, 8vw, 6rem);
+      background: linear-gradient(125deg, #e8effc, var(--paper) 80%);
+    }
+
+    .intro h1 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(3.3rem, 10vw, 7.2rem);
+      letter-spacing: -.065em;
+    }
+
+    .role { margin-top: .75rem; font-weight: 650; color: var(--accent); }
+    .bio { max-width: 56ch; margin-top: 1.35rem; font-size: 1.125rem; }
+    .profile-links { margin-top: 1.5rem; }
+    .profile-links a {
+      border: 1px solid var(--accent);
+      border-radius: .35rem;
+      display: inline-block;
+      padding: .45rem .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .profile-links a:first-child { background: var(--accent); color: white; }
+    .profile-links a:hover { text-decoration: underline; }
+
+    .projects { padding-block: 2.75rem 4rem; }
+    .projects h2 { font-size: clamp(2rem, 6vw, 2.8rem); }
+    .project-links { margin: .85rem 0 1.6rem; }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: .8rem 2.5rem;
+      padding-block: 1.65rem;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+    .project h3 { font-size: 1.55rem; }
+    .stack { color: var(--muted); margin-top: .4rem; }
+    .reflection { max-width: 69ch; }
+    .reflection p { overflow-wrap: anywhere; }
+
+    @media (max-width: 42rem) {
+      .project { grid-template-columns: minmax(0, 1fr); }
+      .projects { padding-top: 2rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="site-name" href="#top">Richard Tang</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="intro" aria-labelledby="name">
+      <div class="container">
+        <h1 id="name">Richard Tang</h1>
+        <p class="role">Computer Science Senior at Westminster University</p>
+        <p class="bio">I’m interested in front-end development, IT, and aviation. Photography is one of my main hobbies, and it inspired my senior capstone. I’m building a photo library that lets photographers find images by describing what they remember seeing, like “airplanes at sunset.”</p>
+        <div class="profile-links">
+          <!-- Replace YOUR-LINKEDIN-USERNAME with your LinkedIn username. -->
+          <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/">LinkedIn</a>
+          <!-- Add resume.pdf beside index.html or replace this URL. -->
+          <a href="resume.pdf">Résumé</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <nav class="project-links" aria-label="Jump to a project">
+        <a href="#tls-chatroom">TLS Chatroom</a>
+        <a href="#help-website">HELP Website</a>
+      </nav>
+
+      <article id="tls-chatroom" class="project" aria-labelledby="tls-title">
+        <header>
+          <h3 id="tls-title">TLS Chatroom</h3>
+          <p class="stack">Rust, C, and OpenSSL</p>
+        </header>
+        <div class="reflection">
+          <p>I built a multithreaded chat server in Rust and a client in C. The server handled each connection in a separate thread. Users could join or leave the chatroom and send public or private messages. I defined the commands and responses that the programs exchanged and used OpenSSL to add TLS support to the client.</p>
+          <p>I chose this project because it gave me a chance to use what I learned in networking in an application I could run and test. It connects to Westminster’s <strong>Critical Thinking</strong> goal because I had to think through where each message ended, what response the server should send, and how the client should handle it. Building both sides helped me see how a decision about the protocol affects both programs.</p>
+        </div>
+      </article>
+
+      <article id="help-website" class="project" aria-labelledby="help-title">
+        <header>
+          <h3 id="help-title">HELP Website</h3>
+          <p class="stack">Next.js and React</p>
+        </header>
+        <div class="reflection">
+          <p>For my Web Applications course, I worked with a team to build the HELP website using Next.js and React. I worked on the Programs &amp; Services page, which had 13 sections. I added a “Jump To” menu that stays visible as visitors scroll and adjusted the card layout for smaller screens. I also worked on the Donate page and added a link to donate through Network for Good.</p>
+          <p>I chose this project because it shows how I think about front-end development from a visitor’s perspective. I had to figure out how someone looking for one specific service could find it quickly, especially on a phone. This connects to Westminster’s <strong>Communication</strong> goal because the navigation and layout help visitors find the information they need. It also connects to <strong>Collaboration</strong> because the pages I built were part of a website my team worked on together.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
